@@ -33,7 +33,6 @@ public class AuthService {
             throw new RuntimeException("Mật khẩu không chính xác");
         }
 
-        // DÙNG STREAM API: Chuyển Set<Role> sang List<String>
         List<String> roles = account.getRoles().stream()
                 .map(Role::getRoleName)
                 .toList();
@@ -72,7 +71,6 @@ public class AuthService {
         Account account = accountRepository.findByUsername(username).orElseThrow();
         List<TokenSession> activeSessions = tokenSessionRepository.findByAccount(account);
 
-        // DÙNG STREAM API: Duyệt tìm và thu hồi phiên làm việc
         activeSessions.stream()
                 .filter(session -> !session.isRevoked())
                 .forEach(session -> session.setRevoked(true));

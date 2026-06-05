@@ -37,7 +37,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String username = jwtUtil.extractUsername(token);
                 List<String> roles = jwtUtil.extractRoles(token);
 
-                // DÙNG STREAM API: Chuyển chuỗi tên quyền sang định dạng Quyền của Spring Security
                 List<SimpleGrantedAuthority> authorities = roles.stream()
                         .map(SimpleGrantedAuthority::new)
                         .toList();
@@ -48,7 +47,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }
         } catch (Exception e) {
-            // Token không hợp lệ hoặc hết hạn sẽ không gán context -> Trả về lỗi 401 tự động
         }
 
         filterChain.doFilter(request, response);
